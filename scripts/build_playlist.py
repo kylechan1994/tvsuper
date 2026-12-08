@@ -41,6 +41,9 @@ ATTR_RE = re.compile(r'([a-zA-Z0-9_-]+)\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s,]+
 
 BAD_HOST_SUFFIXES = (".local", ".lan", ".internal", ".home", ".arpa")
 IPV6_HOST_MARKERS = ("ipv6", ".v6.", "v6.", "-v6")
+VALID_DOMAIN_RE = re.compile(r"^[a-z0-9.-]+$")
+BAD_PATH_SUFFIXES = (".ctv",)
+HTML_PREFIXES = (b"<html", b"<!doctype", b"<head", b"<title", b"<script")
 
 
 @dataclass(frozen=True)
@@ -69,6 +72,7 @@ class StreamCandidate:
     source_name: str
     raw_name: str
     extras: list[str] = field(default_factory=list)
+    latency_ms: int | None = None
 
 
 def to_simplified(text: str) -> str:
@@ -185,7 +189,7 @@ class ChannelMatcher:
 
 
 def classify_and_validate_url(
-    raw_url: str, ip_hint: str = "mixed"
+    raw_url: str, ip_hint: str = "mixed", now_ts: float | None = None
 ) -> tuple[bool, bool, str]:
     """校验直播流 URL 是否可用并识别 IPv6/IPv4 类型。
 
@@ -193,6 +197,10 @@ def classify_and_validate_url(
     """
     url = raw_url.strip()
     if not url or any(ch.isspace() for ch in url):
+        return False, False, ""
+
+    # 拒绝包含非 ASCII 字符的失效/异常路径（例如含中文路径的失效代理）
+    if not url.isascii():
         return False, False, ""
 
     # 处理部分聚合源附带的 $备注 标记（常见于 TVBox）
@@ -214,6 +222,26 @@ def classify_and_validate_url(
 
     if hostname == "localhost" or any(hostname.endswith(s) for s in BAD_HOST_SUFFIXES):
         return False, False, ""
+
+    # 拒绝非标准播放器不可播的路径后缀（如 .ctv）
+    if parsed.path.lower().endswith(BAD_PATH_SUFFIXES):
+        return False, False, ""
+
+    # 自动剔除明显已过期的腾讯云防盗链 txTime（16 进制秒级或毫秒级时间戳）
+    if parsed.query:
+        q_params = urllib.parse.parse_qs(parsed.query)
+        tx_vals = q_params.get("txTime") or q_params.get("txtime")
+        if tx_vals:
+            raw_hex = tx_vals[0].strip()
+            try:
+                tx_ts = int(raw_hex, 16)
+                if tx_ts > 10_000_000_000:
+                    tx_ts = tx_ts // 1000
+                cur_ts = time.time() if now_ts is None else now_ts
+                if tx_ts < cur_ts:
+                    return False, False, ""
+            except ValueError:
+                pass
 
     # 验证端口号范围（若有）
     try:
@@ -239,14 +267,13 @@ def classify_and_validate_url(
             return False, False, ""
         return True, ip_obj.version == 6, url
 
-    # 域名情况：需包含至少一个点
-    if "." not in hostname:
+    # 域名情况：需包含至少一个点，且不含下划线等非法主机字符
+    if "." not in hostname or "_" in hostname or not VALID_DOMAIN_RE.match(hostname):
         return False, False, ""
 
-    lower_url = url.lower()
-    is_v6 = any(marker in hostname for marker in IPV6_HOST_MARKERS) or (
-        ip_hint == "ipv6" and "ipv4" not in lower_url and ".v4." not in hostname
-    )
+    # 严格 IPv6 判定：只有 IPv6 字面量或域名显式标注 ipv6/v6 时才判为 IPv6
+    _ = ip_hint  # 保留参数签名兼容调用方，不再仅凭源提示把普通域名误标为 IPv6
+    is_v6 = any(marker in hostname for marker in IPV6_HOST_MARKERS)
     return True, is_v6, url
 
 
@@ -393,25 +420,81 @@ def parse_playlist_content(content: str) -> list[dict[str, Any]]:
     return entries
 
 
-def check_stream_alive(url: str, timeout: int = 5) -> bool:
-    """可选：检查单个流媒体地址是否响应 2xx/3xx（供本地内地网络验证使用）。"""
-    headers = {"User-Agent": "Lavf/58.76.100", "Range": "bytes=0-1024"}
+def _is_html_payload(content_type: str, head_bytes: bytes) -> bool:
+    """判断响应是否为伪装成 200 的 HTML 错误页。"""
+    if "text/html" in content_type.lower():
+        return True
+    stripped = head_bytes.lstrip().lower()
+    return any(stripped.startswith(prefix) for prefix in HTML_PREFIXES)
+
+
+def _fetch_probe_bytes(
+    url: str, timeout: int, read_limit: int, ctx: ssl.SSLContext
+) -> tuple[int, str, bytes, str]:
+    """发起轻量 GET 请求读取前若干字节并立刻关闭连接，返回 (status, content_type, data, final_url)。"""
+    headers = {
+        "User-Agent": "Lavf/58.76.100",
+        "Accept": "*/*",
+        "Connection": "close",
+    }
+    req = urllib.request.Request(url, headers=headers, method="GET")
+    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+        status = getattr(resp, "status", 200)
+        ctype = resp.headers.get("Content-Type", "") or ""
+        final_url = resp.geturl() or url
+        data = resp.read(read_limit)
+        return status, ctype, data, final_url
+
+
+def probe_stream(url: str, timeout: int = 4) -> tuple[bool, int]:
+    """深度校验单条直播流是否真正可播，并返回 (alive, latency_ms)。"""
     ctx = ssl.create_default_context()
-    for method in ("HEAD", "GET"):
-        req = urllib.request.Request(url, headers=headers, method=method)
-        try:
-            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
-                if 200 <= resp.status < 400:
-                    return True
-        except urllib.error.HTTPError as exc:
-            if method == "HEAD" and exc.code in (403, 405, 501):
-                continue
-            return False
-        except Exception:
-            if method == "HEAD":
-                continue
-            return False
-    return False
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    started = time.perf_counter()
+    try:
+        status, ctype, data, final_url = _fetch_probe_bytes(url, timeout, 4096, ctx)
+        if not (200 <= status < 300) or not data or _is_html_payload(ctype, data):
+            return False, 0
+
+        text_head = data.decode("utf-8", errors="ignore")
+        is_hls = ".m3u8" in url.lower() or text_head.lstrip().startswith("#EXTM3U")
+        if is_hls:
+            if "#EXTINF" not in text_head and "#EXT-X-STREAM-INF" not in text_head:
+                return False, 0
+            # 提取首条子列表或首个 TS 分片地址做二级验证，防止主 m3u8 假活
+            first_seg = ""
+            for raw_ln in text_head.splitlines():
+                ln = raw_ln.strip()
+                if not ln or ln.startswith("#"):
+                    continue
+                first_seg = urllib.parse.urljoin(final_url, ln)
+                break
+            if not first_seg:
+                return False, 0
+            sub_status, sub_ctype, sub_data, _ = _fetch_probe_bytes(
+                first_seg, timeout, 512, ctx
+            )
+            if (
+                not (200 <= sub_status < 300)
+                or not sub_data
+                or _is_html_payload(sub_ctype, sub_data)
+            ):
+                return False, 0
+        else:
+            if len(data) < 512:
+                return False, 0
+
+        elapsed_ms = max(1, int((time.perf_counter() - started) * 1000))
+        return True, elapsed_ms
+    except Exception:
+        return False, 0
+
+
+def check_stream_alive(url: str, timeout: int = 4) -> bool:
+    """兼容接口：返回流媒体地址是否真实可播。"""
+    alive, _ = probe_stream(url, timeout=timeout)
+    return alive
 
 
 def resolve_logo(raw_logo: str, logo_name: str, logo_template: str) -> str:
@@ -462,6 +545,10 @@ def fetch_source(
         try:
             text = fetch_url_text(str(url), timeout=timeout)
             if text.strip():
+                parsed_entries = parse_playlist_content(text)
+                if len(parsed_entries) < 5:
+                    last_err = f"placeholder or too few entries ({len(parsed_entries)})"
+                    continue
                 elapsed_ms = int((time.perf_counter() - started) * 1000)
                 return {
                     "id": src_id,
@@ -499,6 +586,7 @@ def select_lines_for_mode(
         items,
         key=lambda x: (
             0 if x.is_ipv6 else 1,
+            x.latency_ms if x.latency_ms is not None else 999999,
             -x.priority,
             0 if x.is_https else 1,
             x.url,
@@ -576,6 +664,8 @@ def build_playlists(
     local_dir: Path | None = None,
     check_alive: bool = False,
     allow_empty: bool = False,
+    probe_timeout: int = 4,
+    probe_workers: int = 32,
 ) -> dict[str, Any]:
     """执行完整聚合流程并写入输出文件。"""
     sources_cfg = json.loads((config_dir / "sources.json").read_text(encoding="utf-8"))
@@ -675,26 +765,47 @@ def build_playlists(
             }
         )
 
-    # 可选本地验活
+    # 可选本地深度验活与延迟测速
     if check_alive and channel_streams:
-        all_urls = {
-            u
-            for url_map in channel_streams.values()
-            for u in url_map
-        }
-        alive_map: dict[str, bool] = {}
-        with concurrent.futures.ThreadPoolExecutor(max_workers=16) as pool:
-            futs = {pool.submit(check_stream_alive, u): u for u in all_urls}
+        all_urls = sorted(
+            {u for url_map in channel_streams.values() for u in url_map}
+        )
+        total_probe = len(all_urls)
+        probe_results: dict[str, tuple[bool, int]] = {}
+        print(f"[CHECK] 开始并发深度验活 {total_probe} 条去重流地址 (超时 {probe_timeout}s)...")
+        done_cnt = 0
+        with concurrent.futures.ThreadPoolExecutor(
+            max_workers=max(1, probe_workers)
+        ) as pool:
+            futs = {
+                pool.submit(probe_stream, u, probe_timeout): u for u in all_urls
+            }
             for fut in concurrent.futures.as_completed(futs):
                 u = futs[fut]
+                done_cnt += 1
                 try:
-                    alive_map[u] = bool(fut.result())
+                    probe_results[u] = fut.result()
                 except Exception:
-                    alive_map[u] = False
+                    probe_results[u] = (False, 0)
+                if done_cnt % 50 == 0 or done_cnt == total_probe:
+                    alive_so_far = sum(1 for ok, _ in probe_results.values() if ok)
+                    print(
+                        f"[CHECK] 进度 {done_cnt}/{total_probe} | 当前存活 {alive_so_far} 条"
+                    )
+
+        alive_total = sum(1 for ok, _ in probe_results.values() if ok)
+        print(
+            f"[CHECK] 验活完成：共测 {total_probe} 条 -> 存活 {alive_total} 条，"
+            f"剔除失效 {total_probe - alive_total} 条"
+        )
+
         for ch_key in list(channel_streams.keys()):
-            filtered = {
-                u: st for u, st in channel_streams[ch_key].items() if alive_map.get(u)
-            }
+            filtered: dict[str, StreamCandidate] = {}
+            for u, st in channel_streams[ch_key].items():
+                ok, ms = probe_results.get(u, (False, 0))
+                if ok:
+                    st.latency_ms = ms
+                    filtered[u] = st
             if filtered:
                 channel_streams[ch_key] = filtered
             else:
@@ -778,6 +889,7 @@ def build_playlists(
                     "logo": resolve_logo(first_st.logo, spec.logo, logo_template),
                     "ipv6_count": v6_cnt,
                     "ipv4_count": v4_cnt,
+                    "latency_ms": first_st.latency_ms,
                     "sample_url": first_st.url,
                 }
             )
@@ -827,7 +939,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="在本机网络下对聚合出的流媒体链接进行 HTTP 验活（仅建议国内本地运行时开启）",
+        help="在本机网络下对聚合出的流媒体链接进行深度可播验活与测速（仅建议国内本地运行时开启）",
+    )
+    parser.add_argument(
+        "--timeout",
+        type=int,
+        default=4,
+        help="流媒体验活单条超时时间（秒，默认 4）",
+    )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=32,
+        help="流媒体验活并发线程数（默认 32）",
     )
     parser.add_argument(
         "--allow-empty",
@@ -844,6 +968,8 @@ def main(argv: list[str] | None = None) -> int:
             local_dir=args.local_dir,
             check_alive=args.check,
             allow_empty=args.allow_empty,
+            probe_timeout=args.timeout,
+            probe_workers=args.workers,
         )
     except Exception as exc:
         print(f"[ERROR] {exc}", file=sys.stderr)

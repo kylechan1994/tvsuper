@@ -46,7 +46,7 @@
         {
           "name": "HOY 资讯台",
           "logo": "HOY 资讯台",
-          "aliases": ["HOY 78", "HOY资讯台", "香港开电视资讯台", "HOY78"]
+          "aliases": ["HOY 78", "HOY资讯台", "香港开电视资讯台", "HOY78", "HOY Infotainment"]
         },
         {
           "name": "HOY 国际财经台",
@@ -56,27 +56,27 @@
         {
           "name": "港台电视31",
           "logo": "港台电视31",
-          "aliases": ["RTHK 31", "RTHK31", "香港电台31", "港台31"]
+          "aliases": ["RTHK 31", "RTHK31", "RTHK TV 31", "香港电台31", "港台31"]
         },
         {
           "name": "港台电视32",
           "logo": "港台电视32",
-          "aliases": ["RTHK 32", "RTHK32", "香港电台32", "港台32"]
+          "aliases": ["RTHK 32", "RTHK32", "RTHK TV 32", "香港电台32", "港台32"]
         },
         {
           "name": "港台电视33",
           "logo": "港台电视33",
-          "aliases": ["RTHK 33", "RTHK33", "香港电台33", "港台33"]
+          "aliases": ["RTHK 33", "RTHK33", "RTHK TV 33", "香港电台33", "港台33"]
         },
         {
           "name": "港台电视34",
           "logo": "港台电视34",
-          "aliases": ["RTHK 34", "RTHK34", "香港电台34", "港台34"]
+          "aliases": ["RTHK 34", "RTHK34", "RTHK TV 34", "香港电台34", "港台34"]
         },
         {
           "name": "港台电视35",
           "logo": "港台电视35",
-          "aliases": ["RTHK 35", "RTHK35", "香港电台35", "港台35"]
+          "aliases": ["RTHK 35", "RTHK35", "RTHK TV 35", "香港电台35", "港台35"]
         },
         {
           "name": "凤凰卫视中文台",
@@ -438,6 +438,7 @@
       "电影",
       "解说",
       "澳门",
+      "TVBS",
       "剧场",
       "广告"
     ],
@@ -445,7 +446,7 @@
       {
         "group": "香港频道",
         "patterns": [
-          "^(TVB|ViuTV|HOY|RTHK|港台电视|无线|翡翠|明珠|凤凰卫视|Now新闻|Now财经|有线新闻|香港)"
+          "^(TVB(?!S)|ViuTV|HOY|RTHK|港台电视|无线|翡翠|明珠|凤凰卫视|Now新闻|Now财经|有线新闻|香港)"
         ]
       },
       {
