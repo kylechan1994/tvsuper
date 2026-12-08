@@ -1,0 +1,17 @@
+{
+  "name": "粤港卫视 IPTV 伴侣",
+  "short_name": "IPTV 订阅",
+  "description": "中国内地 IPv6 优先 IPTV 自动聚合（香港频道 / 国内卫视 / 广东地区）",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

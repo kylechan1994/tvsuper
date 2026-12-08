@@ -1,0 +1,121 @@
+{
+  "epg_urls": [
+    "https://epg.112114.xyz/pp.xml.gz",
+    "https://live.fanmingming.cn/e.xml"
+  ],
+  "logo_url_template": "https://live.fanmingming.cn/tv/{name}.png",
+  "request_timeout": 20,
+  "max_lines_per_channel": {
+    "dual": 4,
+    "ipv6": 3,
+    "ipv4": 3
+  },
+  "min_total_channels": 10,
+  "sources": [
+    {
+      "id": "fanmingming_ipv6",
+      "name": "范明明 IPv6 直播源",
+      "priority": 100,
+      "ip_hint": "ipv6",
+      "urls": [
+        "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
+        "https://live.fanmingming.cn/tv/m3u/ipv6.m3u"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "suxuang_ipv6",
+      "name": "suxuang myIPTV IPv6",
+      "priority": 95,
+      "ip_hint": "ipv6",
+      "urls": [
+        "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv6.m3u"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "vbskycn_ipv6",
+      "name": "vbskycn IPv6 双栈源",
+      "priority": 92,
+      "ip_hint": "ipv6",
+      "urls": [
+        "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv6.m3u",
+        "https://live.zbds.top/tv/iptv6.m3u"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "yuechan_iptv",
+      "name": "YueChan Live 综合源",
+      "priority": 88,
+      "ip_hint": "mixed",
+      "urls": [
+        "https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "yang_gather",
+      "name": "YanG-1989 Gather 聚合源",
+      "priority": 85,
+      "ip_hint": "mixed",
+      "urls": [
+        "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "guovin_iptv_api",
+      "name": "Guovin iptv-api 自动源",
+      "priority": 82,
+      "ip_hint": "mixed",
+      "urls": [
+        "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
+        "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "suxuang_ipv4",
+      "name": "suxuang myIPTV IPv4",
+      "priority": 78,
+      "ip_hint": "ipv4",
+      "urls": [
+        "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "vbskycn_ipv4",
+      "name": "vbskycn IPv4 备用源",
+      "priority": 75,
+      "ip_hint": "ipv4",
+      "urls": [
+        "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
+        "https://live.zbds.top/tv/iptv4.m3u"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "fanmingming_global",
+      "name": "范明明 Global 补充源",
+      "priority": 72,
+      "ip_hint": "mixed",
+      "urls": [
+        "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/global.m3u"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "iptv_org_hk",
+      "name": "iptv-org 香港频道源",
+      "priority": 70,
+      "ip_hint": "mixed",
+      "group_hint": "香港频道",
+      "urls": [
+        "https://iptv-org.github.io/iptv/countries/hk.m3u"
+      ],
+      "enabled": true
+    }
+  ]
+}
