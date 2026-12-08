@@ -1,0 +1,894 @@
+{
+  "updated_at": "2026-12-08T10:05:25+08:00",
+  "updated_at_display": "2026-12-08 10:05:25 +08:00",
+  "epg_urls": [
+    "https://epg.112114.xyz/pp.xml.gz",
+    "https://live.fanmingming.cn/e.xml"
+  ],
+  "summary": {
+    "total_channels": 108,
+    "ipv6_channels": 71,
+    "ipv4_channels": 96,
+    "total_streams": 310,
+    "ipv6_streams": 123,
+    "ipv4_streams": 187
+  },
+  "groups": [
+    {
+      "name": "香港频道",
+      "channel_count": 43,
+      "channels": [
+        {
+          "name": "翡翠台",
+          "logo": "https://live.fanmingming.com/tv/翡翠台.png",
+          "ipv6_count": 3,
+          "ipv4_count": 1,
+          "sample_url": "http://aktv-stream.m16tv.cfd/stream/aktv/4k/AKTV.m3u8"
+        },
+        {
+          "name": "明珠台",
+          "logo": "https://live.fanmingming.com/tv/明珠台.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://aktv-stream.m16tv.cfd/stream/aktv/null-2/AKTV.m3u8"
+        },
+        {
+          "name": "无线新闻台",
+          "logo": "https://live.fanmingming.com/tv/無線新聞台.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://aktv-stream.m16tv.cfd/stream/aktv/null-1/AKTV.m3u8"
+        },
+        {
+          "name": "TVB Plus",
+          "logo": "https://isus.cc/share/logo/TVBPlus.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "https://stream1.freetv.fun/tvb-j2-2.ctv"
+        },
+        {
+          "name": "ViuTV",
+          "logo": "https://live.fanmingming.com/tv/viuTV.png",
+          "ipv6_count": 1,
+          "ipv4_count": 3,
+          "sample_url": "http://aktv-stream.m16tv.cfd/stream/useradd1/viutv/AKTV.m3u8"
+        },
+        {
+          "name": "HOY TV",
+          "logo": "https://live.fanmingming.cn/tv/HOY%20TV.png",
+          "ipv6_count": 1,
+          "ipv4_count": 3,
+          "sample_url": "http://cdn.132.us.kg/live/hoy/stream.m3u8"
+        },
+        {
+          "name": "HOY 资讯台",
+          "logo": "https://gitee.com/suxuang/logo/raw/master/mylogo/HOY资讯台.png",
+          "ipv6_count": 0,
+          "ipv4_count": 2,
+          "sample_url": "http://api.kkitv.itv888.vip:8080/streams/o6fp2zqodp/index.m3u8"
+        },
+        {
+          "name": "港台电视31",
+          "logo": "https://live.fanmingming.cn/tv/港台电视31.png",
+          "ipv6_count": 1,
+          "ipv4_count": 1,
+          "sample_url": "http://php.jdshipin.com:8880/TVOD/iptv.php?id=rthk31"
+        },
+        {
+          "name": "港台电视32",
+          "logo": "https://live.fanmingming.cn/tv/港台电视32.png",
+          "ipv6_count": 1,
+          "ipv4_count": 1,
+          "sample_url": "http://php.jdshipin.com:8880/TVOD/iptv.php?id=rthk32"
+        },
+        {
+          "name": "凤凰卫视中文台",
+          "logo": "https://live.fanmingming.cn/tv/凤凰卫视中文台.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://aktv_stream.m16tv.cfd/stream/aktv/null-3/AKTV.m3u8"
+        },
+        {
+          "name": "凤凰卫视资讯台",
+          "logo": "https://live.fanmingming.cn/tv/凤凰卫视资讯台.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://aktv_stream.m16tv.cfd/stream/aktv/null-4/AKTV.m3u8"
+        },
+        {
+          "name": "凤凰卫视香港台",
+          "logo": "https://live.fanmingming.cn/tv/凤凰卫视香港台.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://aktv-stream.m16tv.cfd/stream/aktv/null-5/AKTV.m3u8"
+        },
+        {
+          "name": "Now新闻台",
+          "logo": "https://live.fanmingming.cn/tv/NOWNEWS.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "http://cdn.163189.xyz/163189/now"
+        },
+        {
+          "name": "有线新闻台",
+          "logo": "https://gitee.com/suxuang/logo/raw/master/mylogo/有线新闻.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "http://iptv.4666888.xyz/iptv2A.php?id=31"
+        },
+        {
+          "name": "星空卫视",
+          "logo": "https://live.fanmingming.cn/tv/星空卫视.png",
+          "ipv6_count": 1,
+          "ipv4_count": 3,
+          "sample_url": "http://wouu.net:9977/udp/239.93.0.156:2193"
+        },
+        {
+          "name": "TVB星河台",
+          "logo": "https://live.fanmingming.cn/tv/TVB%E6%98%9F%E6%B2%B3%E5%8F%B0.png",
+          "ipv6_count": 1,
+          "ipv4_count": 0,
+          "sample_url": "http://aktv-stream.m16tv.cfd/stream/astro_a1/tvbxinghe/AKTV.m3u8"
+        },
+        {
+          "name": "HOY Infotainment",
+          "logo": "https://i.imgur.com/LNokYLQ.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "https://hoytv-live-stream.hoy.tv/ch78/index.m3u8"
+        },
+        {
+          "name": "RTHK TV 31",
+          "logo": "https://i.imgur.com/kf818kM.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8"
+        },
+        {
+          "name": "RTHK TV 32",
+          "logo": "https://i.imgur.com/MXLuUoU.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "https://rthktv32-live.akamaized.net/hls/live/2036819/RTHKTV32/master.m3u8"
+        },
+        {
+          "name": "RTHK TV 33",
+          "logo": "https://i.imgur.com/2MProun.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "https://rthktv33-live.akamaized.net/hls/live/2101641/RTHKTV33/master.m3u8"
+        },
+        {
+          "name": "RTHK TV 34",
+          "logo": "https://i.imgur.com/Kq5A6Qn.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "https://rthktv34-live.akamaized.net/hls/live/2101642/RTHKTV34/master.m3u8"
+        },
+        {
+          "name": "RTHK TV 35",
+          "logo": "https://i.imgur.com/FQmNKDS.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "https://rthktv35-live.akamaized.net/hls/live/2101643/RTHKTV35/master.m3u8"
+        },
+        {
+          "name": "TVB J1",
+          "logo": "https://gitee.com/suxuang/logo/raw/master/logo/TVBJ1.png",
+          "ipv6_count": 1,
+          "ipv4_count": 1,
+          "sample_url": "https://stream1.freetv.fun/fei-cui-tai-bei-mei-ban-1.ctv"
+        },
+        {
+          "name": "TVBS亚洲",
+          "logo": "https://www.xn--rgv465a.top/tvlogo/TVBS亚洲.png",
+          "ipv6_count": 0,
+          "ipv4_count": 2,
+          "sample_url": "http://38.64.72.148/hls/modn/list/4005/chunklist0.m3u8"
+        },
+        {
+          "name": "TVBS新闻台",
+          "logo": "https://gitee.com/suxuang/TVlogo/raw/main/img/TVBS1.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "http://61.221.215.25:8800/hls/9/index.m3u8"
+        },
+        {
+          "name": "TVBS欢乐台",
+          "logo": "https://gitee.com/suxuang/TVlogo/raw/main/img/TVBS2.png",
+          "ipv6_count": 1,
+          "ipv4_count": 0,
+          "sample_url": "http://litv.zapi.us.kg/?id=4gtv-4gtv068"
+        },
+        {
+          "name": "TVB娱乐新闻",
+          "logo": "https://gitee.com/suxuang/logo/raw/master/logo/TVB娱乐新闻台.jpg",
+          "ipv6_count": 1,
+          "ipv4_count": 0,
+          "sample_url": "http://ali.hlspull.yximgs.com/live/6425965d63a08c85ca806bfcc8c75cf4.flv"
+        },
+        {
+          "name": "TVB娱乐新闻台",
+          "logo": "https://live.fanmingming.cn/tv/TVB娱乐新闻台.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "http://php.jdshipin.com/TVOD/iptv.php?id=tvbylxw"
+        },
+        {
+          "name": "TVB无线新闻",
+          "logo": "https://live.fanmingming.cn/tv/无线新闻台.png",
+          "ipv6_count": 1,
+          "ipv4_count": 2,
+          "sample_url": "http://php.jdshipin.com:8880/smt.php?id=inews_twn"
+        },
+        {
+          "name": "TVB无线星河",
+          "logo": "https://gitee.com/suxuang/epglogo/raw/master/gangaotai/TVB6.png",
+          "ipv6_count": 1,
+          "ipv4_count": 0,
+          "sample_url": "http://php.jdshipin.com:8880/smt.php?id=Xinhe"
+        },
+        {
+          "name": "TVB星河",
+          "logo": "https://live.fanmingming.cn/tv/TVB星河.png",
+          "ipv6_count": 0,
+          "ipv4_count": 3,
+          "sample_url": "http://php.jdshipin.com/TVOD/iptv.php?id=xinghe"
+        },
+        {
+          "name": "TVB生活台",
+          "logo": "https://live.fanmingming.cn/tv/TVB生活台.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "http://php.jdshipin.com/TVOD/iptv.php?id=tvbsh"
+        },
+        {
+          "name": "VIUTV1",
+          "logo": "https://gitee.com/suxuang/logo/raw/master/mylogo/VIUTV1.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "http://api.kkitv.itv888.vip:8080/streams/i76tznm59xp/index.m3u8"
+        },
+        {
+          "name": "凤凰卫视",
+          "logo": "https://www.xn--rgv465a.top/tvlogo/凤凰卫视.png",
+          "ipv6_count": 0,
+          "ipv4_count": 2,
+          "sample_url": "https://7612-5516-affc-d88b.kylintv.tv/live/pxinhd_iphone.m3u8"
+        },
+        {
+          "name": "凤凰卫视台",
+          "logo": "https://live.fanmingming.cn/tv/凤凰卫视频道.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "http://php.jdshipin.com/TVOD/iptv.php?id=fhzw"
+        },
+        {
+          "name": "无线卫星新闻台",
+          "logo": "https://live.fanmingming.com/tv/無線衛星新聞台.png",
+          "ipv6_count": 1,
+          "ipv4_count": 0,
+          "sample_url": "http://aktv-stream.m16tv.cfd/stream/aktv3/null-2/AKTV.m3u8"
+        },
+        {
+          "name": "无线星河",
+          "logo": "https://www.xn--rgv465a.top/tvlogo/无线星河.png",
+          "ipv6_count": 0,
+          "ipv4_count": 4,
+          "sample_url": "https://iptv.707626.xyz/ch/35a8b1635c056f83fcb56fe163a0b487/master.m3u8"
+        },
+        {
+          "name": "明珠剧集台",
+          "logo": "https://live.fanmingming.com/tv/明珠剧集台(北美).png",
+          "ipv6_count": 1,
+          "ipv4_count": 0,
+          "sample_url": "http://aktv-stream.m16tv.cfd/stream/aktv/null-19/AKTV.m3u8"
+        },
+        {
+          "name": "翡翠剧集台",
+          "logo": "https://live.fanmingming.com/tv/翡翠剧集台(北美).png",
+          "ipv6_count": 1,
+          "ipv4_count": 0,
+          "sample_url": "http://aktv-stream.m16tv.cfd/stream/aktv/null-18/AKTV.m3u8"
+        },
+        {
+          "name": "翡翠台 backup",
+          "logo": "https://live.fanmingming.cn/tv/%E7%BF%A1%E7%BF%A0%E5%8F%B0%20backup.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "http://api.kkitv.itv888.vip:8080/streams/jutaw8wu0j9/index.m3u8"
+        },
+        {
+          "name": "翡翠台北美版",
+          "logo": "https://live.fanmingming.cn/tv/翡翠台北美版.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "http://php.jdshipin.com:8880/TVOD/iptv.php?id=j1"
+        },
+        {
+          "name": "翡翠综合台",
+          "logo": "https://live.fanmingming.com/tv/翡翠综合台(北美).png",
+          "ipv6_count": 1,
+          "ipv4_count": 0,
+          "sample_url": "http://aktv-stream.m16tv.cfd/stream/aktv/null-17/AKTV.m3u8"
+        },
+        {
+          "name": "香港卫视",
+          "logo": "https://live.fanmingming.cn/tv/香港卫视.png",
+          "ipv6_count": 1,
+          "ipv4_count": 3,
+          "sample_url": "http://zhibo.hkstv.tv/livestream/mutfysrq/playlist.m3u8"
+        }
+      ]
+    },
+    {
+      "name": "国内卫视",
+      "channel_count": 40,
+      "channels": [
+        {
+          "name": "湖南卫视",
+          "logo": "https://live.fanmingming.cn/tv/湖南卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226509/1.m3u8?zoneoffset=480&servicetype=1&icpid=&limitflux=-1&limitdur=-1&tenantId=8601&accountinfo=%7E%7EV2.0%7EIGb_ib7rnBX9_sANRKq9sg%7EpK8OKM5JoJWWbLRyLfPcUMkwWZ90MzSI9S9PDltJsYzd0ZGcS3Tkh7syciNKJa-w60mDOdwtDyoNwCx9aRgzHNH9AUREV_qvNJtXHRPzYw0%7EExtInfo9bj61dxzlMXrsixrqcFYPg%3D%3D%3A20221022013542%2C915973%2C119.123.71.209%2C20221022013542%2C10000100000000050000000003873458%2C915973%2C-1%2C0%2C1%2C%2C%2C2%2C%2C%2C%2C2%2C%2C10000100000000060000000007253514_0%2CEND&GuardEncType=2"
+        },
+        {
+          "name": "浙江卫视",
+          "logo": "https://live.fanmingming.cn/tv/浙江卫视.png",
+          "ipv6_count": 3,
+          "ipv4_count": 1,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226899/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7ETYfTgTra_pUx2cPrgZ_BDw%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "江苏卫视",
+          "logo": "https://live.fanmingming.cn/tv/江苏卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226897/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7E0BmO6uHF7WFoTed__Xr3NQ%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "东方卫视",
+          "logo": "https://live.fanmingming.cn/tv/东方卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226898/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7E0uh4lyjjBCCN7TCq21vSIQ%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "北京卫视",
+          "logo": "https://live.fanmingming.cn/tv/北京卫视.png",
+          "ipv6_count": 3,
+          "ipv4_count": 1,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226900/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EcYPi33WFyhvd6SjmqUKhJg%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "广东卫视",
+          "logo": "https://live.fanmingming.cn/tv/广东卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226961/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7E2MGyx659D_aaDPP0qt3NgA%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "深圳卫视",
+          "logo": "https://live.fanmingming.cn/tv/深圳卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226959/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EGrVNEZREjuNVKiTJo2mtwg%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "安徽卫视",
+          "logo": "https://live.fanmingming.cn/tv/安徽卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226943/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7E0QmKQ_slRCwvVVUUfxPVbw%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "山东卫视",
+          "logo": "https://live.fanmingming.cn/tv/山东卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226957/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EjW26v5VaHGy1jQuIA-4EbA%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "天津卫视",
+          "logo": "https://live.fanmingming.cn/tv/天津卫视.png",
+          "ipv6_count": 3,
+          "ipv4_count": 1,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226954/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7Eaf3wyULP1h575eM_4ByMDg%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "河北卫视",
+          "logo": "https://live.fanmingming.cn/tv/河北卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227014/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7ErSGjhI3DMaaAASPrbQJYTg%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "河南卫视",
+          "logo": "https://live.fanmingming.cn/tv/河南卫视.png",
+          "ipv6_count": 1,
+          "ipv4_count": 3,
+          "sample_url": "http://home.wwang.pw:35455/itv/1000000002000027731.m3u8?cdn=ystenlive"
+        },
+        {
+          "name": "湖北卫视",
+          "logo": "https://live.fanmingming.cn/tv/湖北卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226952/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EREB40lnZnCEwjRy7LZuhIQ%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "四川卫视",
+          "logo": "https://live.fanmingming.cn/tv/四川卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226995/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EBQiz3wrGrpG0CUSRIJ-7Jg%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "黑龙江卫视",
+          "logo": "https://live.fanmingming.cn/tv/黑龙江卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226965/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7E7UiKL56-L86ihmTWaZ6csw%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "辽宁卫视",
+          "logo": "https://live.fanmingming.cn/tv/辽宁卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226966/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7E6qJH8Fd-zgCGx3P-Ce86cA%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "吉林卫视",
+          "logo": "https://live.fanmingming.cn/tv/吉林卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227015/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EW5-3AVdwD5KlUpuA4mz7Cg%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "江西卫视",
+          "logo": "https://live.fanmingming.cn/tv/江西卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226956/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7Ei6ZIpVizXlewg-YfGvH8dA%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "东南卫视",
+          "logo": "https://live.fanmingming.cn/tv/东南卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226991/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EQ6F5Mjgs0tJyEArWFL3vQA%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "厦门卫视",
+          "logo": "https://live.fanmingming.cn/tv/厦门卫视.png",
+          "ipv6_count": 1,
+          "ipv4_count": 3,
+          "sample_url": "http://home.wwang.pw:35455/itv/1000000005000266006.m3u8?cdn=ystenlive"
+        },
+        {
+          "name": "广西卫视",
+          "logo": "https://live.fanmingming.cn/tv/广西卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227010/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EkAhb-89sxdm9fz6-heXCuw%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "云南卫视",
+          "logo": "https://live.fanmingming.cn/tv/云南卫视.png",
+          "ipv6_count": 3,
+          "ipv4_count": 1,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227028/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EGfQPqRNVeBjTMsZ48qu0SA%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "贵州卫视",
+          "logo": "https://live.fanmingming.cn/tv/贵州卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227012/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EnqBF03rFwPucF8ODtWxLQQ%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "重庆卫视",
+          "logo": "https://live.fanmingming.cn/tv/重庆卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226963/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EjTXsJprEx2nE38tdvu5lhA%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "陕西卫视",
+          "logo": "https://live.fanmingming.cn/tv/陕西卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226999/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EsGLKaSqf0wDZMbAjeQtfyw%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "山西卫视",
+          "logo": "https://live.fanmingming.cn/tv/山西卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227016/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7ESb5Qr3NTpE2ZugIroKoyTw%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "内蒙古卫视",
+          "logo": "https://live.fanmingming.cn/tv/内蒙古卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227018/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7ErN_hoRDwApMKnJqiNHvn9w%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "甘肃卫视",
+          "logo": "https://live.fanmingming.cn/tv/甘肃卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227020/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7Err-CLugPnTcUinEM8JeySg%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "青海卫视",
+          "logo": "https://live.fanmingming.cn/tv/青海卫视.png",
+          "ipv6_count": 3,
+          "ipv4_count": 1,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227017/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EacviHy_ucMT27Ymf2iLtZA%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "宁夏卫视",
+          "logo": "https://live.fanmingming.cn/tv/宁夏卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227003/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7ESco1zinvdUYzleEkXYhIvA%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "新疆卫视",
+          "logo": "https://live.fanmingming.cn/tv/新疆卫视.png",
+          "ipv6_count": 3,
+          "ipv4_count": 1,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227011/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7ExAUu61iVvo_xYbANWJhgXw%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "西藏卫视",
+          "logo": "https://live.fanmingming.cn/tv/西藏卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227033/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EdeTB7OZ9G_VNJk5C3t96fQ%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "海南卫视",
+          "logo": "https://live.fanmingming.cn/tv/海南卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227029/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EEuBMjt2kLMD8fAO7QYER7Q%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "兵团卫视",
+          "logo": "https://live.fanmingming.cn/tv/兵团卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "https://liveout.btzx.com.cn/62ds9e/yil08g.m3u8"
+        },
+        {
+          "name": "三沙卫视",
+          "logo": "https://live.fanmingming.cn/tv/三沙卫视.png",
+          "ipv6_count": 1,
+          "ipv4_count": 3,
+          "sample_url": "http://home.wwang.pw:35455/itv/5000000011000288016.m3u8?cdn=bestzb"
+        },
+        {
+          "name": "康巴卫视",
+          "logo": "https://live.fanmingming.cn/tv/康巴卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 1,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227027/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EkHMvBpWz4rccMxNvSRekpQ%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "安多卫视",
+          "logo": "https://live.fanmingming.cn/tv/安多卫视.png",
+          "ipv6_count": 2,
+          "ipv4_count": 2,
+          "sample_url": "http://home.wwang.pw:35455/itv/1000000005000266001.m3u8?cdn=ystenlive"
+        },
+        {
+          "name": "农林卫视",
+          "logo": "https://live.fanmingming.cn/tv/农林卫视.png",
+          "ipv6_count": 1,
+          "ipv4_count": 2,
+          "sample_url": "http://home.wwang.pw:35455/itv/1000000005000266003.m3u8?cdn=ystenlive"
+        },
+        {
+          "name": "延边卫视",
+          "logo": "https://live.fanmingming.cn/tv/延边卫视.png",
+          "ipv6_count": 3,
+          "ipv4_count": 1,
+          "sample_url": "http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221227045/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7Eq0D3NdTUN7FuRzr8eJsbQA%7EtP4-l0lmSfjwLWEfK_el1vH_mv-s1zo4AQJwdedaVwG9xkuFTDg8J26cwOrNJzn20BErrHdLhuZ9EzLUCD3PMW-OMx4MGteHV2vLeW6BqoY%2CEND"
+        },
+        {
+          "name": "海峡卫视",
+          "logo": "https://www.xn--rgv465a.top/tvlogo/福建海峡卫视.png",
+          "ipv6_count": 0,
+          "ipv4_count": 4,
+          "sample_url": "https://m.italkbbtv.com/live/6a30f74820a80832dc74e2c7"
+        }
+      ]
+    },
+    {
+      "name": "广东地区",
+      "channel_count": 25,
+      "channels": [
+        {
+          "name": "大湾区卫视",
+          "logo": "https://live.fanmingming.cn/tv/大湾区卫视.png",
+          "ipv6_count": 1,
+          "ipv4_count": 3,
+          "sample_url": "http://home.wwang.pw:35455/itv/2000000003000000045.m3u8?cdn=hnbblive"
+        },
+        {
+          "name": "广东珠江",
+          "logo": "https://www.xn--rgv465a.top/tvlogo/广东珠江.png",
+          "ipv6_count": 0,
+          "ipv4_count": 4,
+          "sample_url": "http://38.75.136.137:98/gslb/dsdqpub/gdzj.m3u8?auth=testpub"
+        },
+        {
+          "name": "广东民生",
+          "logo": "https://www.xn--rgv465a.top/tvlogo/广东民生.png",
+          "ipv6_count": 0,
+          "ipv4_count": 4,
+          "sample_url": "http://38.75.136.137:98/gslb/dsdqpub/gdgg.m3u8?auth=testpub"
+        },
+        {
+          "name": "广东体育",
+          "logo": "https://live.fanmingming.cn/tv/广东体育.png",
+          "ipv6_count": 0,
+          "ipv4_count": 4,
+          "sample_url": "http://120.238.94.10:9901/tsfile/live/1012_1.m3u8"
+        },
+        {
+          "name": "广东新闻",
+          "logo": "https://www.xn--rgv465a.top/tvlogo/广东新闻.png",
+          "ipv6_count": 0,
+          "ipv4_count": 3,
+          "sample_url": "https://hls-gateway.vpstv.net/streams/708873.m3u8"
+        },
+        {
+          "name": "广东影视",
+          "logo": "https://live.fanmingming.cn/tv/广东影视.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "http://119.32.12.17:2901/udp/224.1.100.11:11111"
+        },
+        {
+          "name": "广东少儿",
+          "logo": "https://live.fanmingming.cn/tv/广东少儿.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "http://119.32.12.17:2901/udp/224.1.100.9:11111"
+        },
+        {
+          "name": "嘉佳卡通",
+          "logo": "https://live.fanmingming.cn/tv/嘉佳卡通.png",
+          "ipv6_count": 1,
+          "ipv4_count": 0,
+          "sample_url": "http://home.wwang.pw:35455/itv/1000000002000025964.m3u8?cdn=ystenlive"
+        },
+        {
+          "name": "广州综合",
+          "logo": "https://live.fanmingming.cn/tv/广州综合.png",
+          "ipv6_count": 1,
+          "ipv4_count": 3,
+          "sample_url": "http://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=c8dbe86d6f86eb1a21999ab479fd5667&txTime=18d3c4690e8"
+        },
+        {
+          "name": "广州新闻",
+          "logo": "https://live.fanmingming.cn/tv/广州新闻.png",
+          "ipv6_count": 1,
+          "ipv4_count": 0,
+          "sample_url": "http://tencentplay.gztv.com/live/xinwen.m3u8?txSecret=d2c2db0b598c02ec1b5623728434d367&txTime=18d57929bd3"
+        },
+        {
+          "name": "广州竞赛",
+          "logo": "https://live.fanmingming.cn/tv/广州竞赛.png",
+          "ipv6_count": 1,
+          "ipv4_count": 3,
+          "sample_url": "https://tencentplay.gztv.com/live/jingsai.m3u8?txSecret=a4d04c27d0d1d8b7efef2ed7ff1c3eae&txTime=191b60cc9ca"
+        },
+        {
+          "name": "广州影视",
+          "logo": "https://live.fanmingming.cn/tv/广州影视.png",
+          "ipv6_count": 1,
+          "ipv4_count": 3,
+          "sample_url": "http://tencentplay.gztv.com/live/yingshi.m3u8?txSecret=1bd3a1082ab5b89f48c1bff9a3760da4&txTime=18d57929bd4"
+        },
+        {
+          "name": "广州南国都市",
+          "logo": "https://gh.tryxd.cn/raw.githubusercontent.com/suxuang/myIPTV/main/tvlog/南国都市.png",
+          "ipv6_count": 3,
+          "ipv4_count": 1,
+          "sample_url": "https://tencentplay.gztv.com/live/nanguodushi.m3u8?txSecret=550af55c0ea34ce492748481415b6dfa&txTime=1903e7b17de"
+        },
+        {
+          "name": "佛山综合",
+          "logo": "https://www.xn--rgv465a.top/tvlogo/佛山综合.png",
+          "ipv6_count": 0,
+          "ipv4_count": 4,
+          "sample_url": "https://stream1.freetv.fun/fo-shan-zong-he-15.ctv"
+        },
+        {
+          "name": "东莞综合",
+          "logo": "https://live.fanmingming.cn/tv/东莞新闻综合.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8"
+        },
+        {
+          "name": "东莞生活资讯",
+          "logo": "https://live.fanmingming.cn/tv/东莞生活资讯.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "https://stream.sun0769.com/dgrtv1/mp4tv2_800/index.m3u8"
+        },
+        {
+          "name": "江门综合",
+          "logo": "https://www.xn--rgv465a.top/tvlogo/江门综合.png",
+          "ipv6_count": 0,
+          "ipv4_count": 4,
+          "sample_url": "https://stream1.freetv.fun/jiang-men-zong-he-1.ctv"
+        },
+        {
+          "name": "汕头综合",
+          "logo": "https://www.xn--rgv465a.top/tvlogo/汕头综合.png",
+          "ipv6_count": 0,
+          "ipv4_count": 4,
+          "sample_url": "https://stream1.freetv.fun/shan-tou-zong-he-3.ctv"
+        },
+        {
+          "name": "汕头经济生活",
+          "logo": "https://www.xn--rgv465a.top/tvlogo/汕头经济.png",
+          "ipv6_count": 0,
+          "ipv4_count": 4,
+          "sample_url": "https://stream1.freetv.fun/shan-tou-jing-ji-1.ctv"
+        },
+        {
+          "name": "潮州综合",
+          "logo": "https://www.helloimg.com/i/2024/10/10/6707defb7b984.png",
+          "ipv6_count": 1,
+          "ipv4_count": 0,
+          "sample_url": "http://vod-zjst-time.sobeylive.com/czbtv2019/czzhpd.m3u8"
+        },
+        {
+          "name": "河源综合",
+          "logo": "https://live.fanmingming.cn/tv/河源综合.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "http://tmpstream.hyrtv.cn/xwzh/sd/live.m3u8"
+        },
+        {
+          "name": "广东经济科教",
+          "logo": "https://live.fanmingming.cn/tv/广东经济科教.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "http://119.32.12.17:2901/udp/224.1.100.6:11111"
+        },
+        {
+          "name": "河源公共",
+          "logo": "https://live.fanmingming.cn/tv/河源公共.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "http://tmpstream.hyrtv.cn/hygg/sd/live.m3u8"
+        },
+        {
+          "name": "潮州公共",
+          "logo": "https://www.helloimg.com/i/2024/10/10/6707defb7b984.png",
+          "ipv6_count": 1,
+          "ipv4_count": 0,
+          "sample_url": "http://vod-zjst-time.sobeylive.com/czbtv2019/czggpd.m3u8"
+        },
+        {
+          "name": "番禺综合",
+          "logo": "https://live.fanmingming.cn/tv/番禺综合.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "sample_url": "http://video.epaper.pybtv.cn:8080/live/rtmp_live_demo.flv"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "fanmingming_ipv6",
+      "name": "范明明 IPv6 直播源",
+      "ok": true,
+      "used_url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
+      "elapsed_ms": 49,
+      "error": "",
+      "raw_entries": 82,
+      "matched_entries": 33
+    },
+    {
+      "id": "suxuang_ipv6",
+      "name": "suxuang myIPTV IPv6",
+      "ok": true,
+      "used_url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv6.m3u",
+      "elapsed_ms": 154,
+      "error": "",
+      "raw_entries": 862,
+      "matched_entries": 166
+    },
+    {
+      "id": "vbskycn_ipv6",
+      "name": "vbskycn IPv6 双栈源",
+      "ok": true,
+      "used_url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv6.m3u",
+      "elapsed_ms": 125,
+      "error": "",
+      "raw_entries": 1,
+      "matched_entries": 0
+    },
+    {
+      "id": "yuechan_iptv",
+      "name": "YueChan Live 综合源",
+      "ok": true,
+      "used_url": "https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u",
+      "elapsed_ms": 95,
+      "error": "",
+      "raw_entries": 96,
+      "matched_entries": 0
+    },
+    {
+      "id": "yang_gather",
+      "name": "YanG-1989 Gather 聚合源",
+      "ok": true,
+      "used_url": "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
+      "elapsed_ms": 96,
+      "error": "",
+      "raw_entries": 123,
+      "matched_entries": 0
+    },
+    {
+      "id": "guovin_iptv_api",
+      "name": "Guovin iptv-api 自动源",
+      "ok": true,
+      "used_url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
+      "elapsed_ms": 58,
+      "error": "",
+      "raw_entries": 1619,
+      "matched_entries": 303
+    },
+    {
+      "id": "suxuang_ipv4",
+      "name": "suxuang myIPTV IPv4",
+      "ok": true,
+      "used_url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
+      "elapsed_ms": 155,
+      "error": "",
+      "raw_entries": 1226,
+      "matched_entries": 266
+    },
+    {
+      "id": "vbskycn_ipv4",
+      "name": "vbskycn IPv4 备用源",
+      "ok": true,
+      "used_url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
+      "elapsed_ms": 49,
+      "error": "",
+      "raw_entries": 334,
+      "matched_entries": 24
+    },
+    {
+      "id": "fanmingming_global",
+      "name": "范明明 Global 补充源",
+      "ok": false,
+      "used_url": "",
+      "elapsed_ms": 78,
+      "error": "HTTP Error 404: Not Found",
+      "raw_entries": 0,
+      "matched_entries": 0
+    },
+    {
+      "id": "iptv_org_hk",
+      "name": "iptv-org 香港频道源",
+      "ok": true,
+      "used_url": "https://iptv-org.github.io/iptv/countries/hk.m3u",
+      "elapsed_ms": 116,
+      "error": "",
+      "raw_entries": 18,
+      "matched_entries": 9
+    }
+  ]
+}

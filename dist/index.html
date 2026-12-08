@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#0b1120">
+  <title>粤港卫视 IPTV 一键订阅伴侣</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1e293b;
+      --border: #263449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-2: #0284c7;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --err: #f87171;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, #16243d 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px 14px 48px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .title { font-size: 1.35rem; font-weight: 700; margin: 0 0 4px; }
+    .subtitle { font-size: 0.88rem; color: var(--muted); margin: 0; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--ok);
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+    .card {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 10px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s ease;
+    }
+    .tab-btn strong { display: block; color: var(--text); font-size: 0.9rem; }
+    .tab-btn.active {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--primary);
+    }
+    .tab-btn.active strong { color: var(--primary); }
+    .url-box {
+      background: #070c17;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.83rem;
+      color: #bae6fd;
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 9px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    .btn-ok {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: var(--ok);
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .mirror-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .chip.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    .chip .ms { font-size: 0.76rem; margin-left: 4px; color: var(--ok); }
+    .chip .ms.fail { color: var(--err); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+    }
+    .stat-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .stat-val { font-size: 1.28rem; font-weight: 700; color: var(--primary); }
+    .stat-lbl { font-size: 0.78rem; color: var(--muted); }
+    .qr-wrap {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #0f172a;
+      border: 1px dashed var(--border);
+      text-align: center;
+    }
+    .qr-wrap.show { display: block; }
+    .qr-box {
+      display: inline-block;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 10px;
+      line-height: 0;
+    }
+    .qr-box svg { width: 200px; height: 200px; display: block; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    input[type="text"], input[type="password"], input[type="search"] {
+      width: 100%;
+      background: #070c17;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    label.field-lbl {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .source-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .src-tag {
+      font-size: 0.76rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .src-tag.ok { border-color: rgba(52, 211, 153, 0.38); color: #a7f3d0; }
+    .src-tag.err { border-color: rgba(248, 113, 113, 0.38); color: #fecaca; }
+    .channel-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .ch-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .ch-item:hover { border-color: var(--primary); }
+    .ch-name { font-size: 0.88rem; font-weight: 600; }
+    .ch-meta { font-size: 0.74rem; color: var(--muted); white-space: nowrap; }
+    details summary { cursor: pointer; font-weight: 600; color: var(--primary); }
+    .muted-note { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      background: #0f172a;
+      border: 1px solid var(--primary);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      display: none;
+      z-index: 999;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1 class="title">粤港卫视 IPTV 一键订阅伴侣</h1>
+        <p class="subtitle">仅含「香港频道 · 国内卫视 · 广东地区」，IPv6 优先，自动定时更新</p>
+      </div>
+      <div class="badge" id="update-badge">加载状态中...</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>1. 选择订阅版本与国内加速线路</span>
+        <button class="chip" id="speedtest-btn" type="button">一键测速选最快线路</button>
+      </div>
+
+      <div class="tabs" id="variant-tabs">
+        <button class="tab-btn active" data-file="playlist.m3u" type="button">
+          <strong>IPv6 优先双栈（推荐）</strong>IPv6 排前 + IPv4 兜底
+        </button>
+        <button class="tab-btn" data-file="ipv6.m3u" type="button">
+          <strong>纯 IPv6 精选</strong>适合支持 IPv6 的家庭网络
+        </button>
+        <button class="tab-btn" data-file="ipv4.m3u" type="button">
+          <strong>纯 IPv4 备用</strong>外出纯 IPv4 环境使用
+        </button>
+        <button class="tab-btn" data-file="playlist.txt" type="button">
+          <strong>TXT 文本格式</strong>兼容部分老式播放器
+        </button>
+      </div>
+
+      <div class="mirror-row" id="mirror-row">
+        <button class="chip active" data-mirror="pages" type="button">GitHub Pages <span class="ms" id="ms-pages"></span></button>
+        <button class="chip" data-mirror="jsdelivr" type="button">jsDelivr CDN <span class="ms" id="ms-jsdelivr"></span></button>
+        <button class="chip" data-mirror="ghproxy" type="button">GH-Proxy 加速 <span class="ms" id="ms-ghproxy"></span></button>
+        <button class="chip" data-mirror="raw" type="button">GitHub Raw 原链 <span class="ms" id="ms-raw"></span></button>
+      </div>
+
+      <div class="url-box" id="sub-url-box">正在识别当前仓库地址...</div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="copy-url-btn" type="button">一键复制订阅链接</button>
+        <a class="btn btn-ok" id="download-m3u-btn" href="./playlist.m3u" download="playlist.m3u">下载 M3U 唤起播放器</a>
+        <button class="btn" id="toggle-qr-btn" type="button">电视扫码二维码</button>
+        <button class="btn" id="trigger-update-btn" type="button">立即刷新云端源</button>
+      </div>
+
+      <div class="qr-wrap" id="qr-wrap">
+        <div class="qr-box" id="qr-box"></div>
+        <div class="muted-note">用电视或另一台手机扫码即可直接复制或导入上面的订阅链接</div>
+      </div>
+
+      <div id="dispatch-status" class="muted-note"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>2. 最新收录统计</span>
+        <span class="muted-note" id="epg-note" style="margin:0;"></span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item"><div class="stat-val" id="st-total">-</div><div class="stat-lbl">可用频道数</div></div>
+        <div class="stat-item"><div class="stat-val" id="st-hk">-</div><div class="stat-lbl">香港频道</div></div>
+        <div class="stat-item"><div class="stat-val" id="st-ws">-</div><div class="stat-lbl">国内卫视</div></div>
+        <div class="stat-item"><div class="stat-val" id="st-gd">-</div><div class="stat-lbl">广东地区</div></div>
+        <div class="stat-item"><div class="stat-val" id="st-v6">-</div><div class="stat-lbl">IPv6 线路数</div></div>
+        <div class="stat-item"><div class="stat-val" id="st-v4">-</div><div class="stat-lbl">IPv4 线路数</div></div>
+      </div>
+      <div class="source-list" id="source-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>3. 频道清单预览（点击频道可复制单条流地址）</span>
+      </div>
+      <div class="mirror-row" id="group-filter-row">
+        <button class="chip active" data-group="ALL" type="button">全部</button>
+        <button class="chip" data-group="香港频道" type="button">香港频道</button>
+        <button class="chip" data-group="国内卫视" type="button">国内卫视</button>
+        <button class="chip" data-group="广东地区" type="button">广东地区</button>
+      </div>
+      <input type="search" id="channel-search" placeholder="输入频道名称过滤，如：翡翠台、广东体育、湖南卫视...">
+      <div class="channel-list" id="channel-list"></div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>4. 仓库与一键云端刷新设置（仅需配置一次，保存在本地浏览器）</summary>
+        <div class="form-grid">
+          <div>
+            <label class="field-lbl" for="cfg-owner">GitHub 用户名 (owner)</label>
+            <input type="text" id="cfg-owner" placeholder="例如 yourname">
+          </div>
+          <div>
+            <label class="field-lbl" for="cfg-repo">仓库名 (repo)</label>
+            <input type="text" id="cfg-repo" placeholder="例如 my-iptv">
+          </div>
+          <div>
+            <label class="field-lbl" for="cfg-branch">分支名 (branch)</label>
+            <input type="text" id="cfg-branch" value="main">
+          </div>
+          <div>
+            <label class="field-lbl" for="cfg-token">Fine-grained PAT（仅“立即刷新云端源”需要）</label>
+            <input type="password" id="cfg-token" placeholder="仅需该仓库 Actions: Read & write 权限">
+          </div>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="save-cfg-btn" type="button">保存设置</button>
+          <button class="btn" id="clear-token-btn" type="button">清除 Token</button>
+        </div>
+        <p class="muted-note">说明：复制订阅链接和扫码导入不需要 Token；只有点击“立即刷新云端源”触发 GitHub Actions 时才需要，Token 仅存放在本机浏览器的 localStorage。</p>
+      </details>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>5. 安卓手机 / 安卓电视 M3U 播放器添加一次永久自动更新教程</summary>
+        <ul style="margin:10px 0 0;padding-left:18px;font-size:0.86rem;color:#cbd5e1;">
+          <li><strong>TiviMate（安卓电视推荐）</strong>：添加播放列表 → M3U 播放列表 → 输入网址 → 粘贴上方「IPv6 优先双栈」链接 → 开启“在启动应用时更新”及“更新间隔 12 小时”。</li>
+          <li><strong>Televizo / OTT Navigator（安卓手机/电视）</strong>：添加播放列表 → 按 URL 添加 → 粘贴订阅链接，播放器会自动读取内嵌 EPG 与台标。</li>
+          <li><strong>Kodi（PVR IPTV Simple Client）</strong>：配置插件 → 常规 → 位置选择“远程路径（互联网地址）” → 填入订阅链接即可。</li>
+          <li><strong>添加到桌面当插件 App</strong>：在安卓 Chrome / Edge 浏览器点击菜单「添加到主屏幕」，以后点桌面图标即可秒开测速、复制或触发更新。</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* 纯离线 ISO/IEC 18004 QR Code Model 2 (Byte 模式, ECC-L, Version 1-10) SVG 生成器 */
+    const MiniQR = (function () {
+      const CAP_BYTES = [0, 17, 32, 53, 78, 106, 134, 154, 192, 230, 271];
+      const TOTAL_CW = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292, 346];
+      const EC_PER_BLK = [0, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18];
+      const NUM_BLOCKS = [0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4];
+      const ALIGN_POS = [
+        [], [], [6, 18], [6, 22], [6, 26], [6, 30],
+        [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]
+      ];
+
+      const GF_EXP = new Uint8Array(512);
+      const GF_LOG = new Uint8Array(256);
+      (function initGF() {
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          GF_EXP[i] = x;
+          GF_LOG[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+      })();
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return GF_EXP[GF_LOG[a] + GF_LOG[b]];
+      }
+
+      function rsGenPoly(deg) {
+        let poly = [1];
+        for (let i = 0; i < deg; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const root = GF_EXP[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], root);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsEncode(data, ecLen) {
+        const gen = rsGenPoly(ecLen);
+        const buf = new Uint8Array(data.length + ecLen);
+        buf.set(data);
+        for (let i = 0; i < data.length; i++) {
+          const factor = buf[i];
+          if (factor !== 0) {
+            for (let j = 0; j < gen.length; j++) {
+              buf[i + j] ^= gfMul(gen[j], factor);
+            }
+          }
+        }
+        return Array.from(buf.slice(data.length));
+      }
+
+      function encodeBytes(text) {
+        if (typeof TextEncoder !== "undefined") {
+          return Array.from(new TextEncoder().encode(text));
+        }
+        const utf8 = unescape(encodeURIComponent(text));
+        const out = [];
+        for (let i = 0; i < utf8.length; i++) out.push(utf8.charCodeAt(i));
+        return out;
+      }
+
+      function formatBits(maskId) {
+        const data = (1 << 3) | maskId; // ECC L = 01
+        let rem = data << 10;
+        const poly = 0x537;
+        for (let i = 14; i >= 10; i--) {
+          if (rem & (1 << i)) rem ^= poly << (i - 10);
+        }
+        return ((data << 10) | rem) ^ 0x5412;
+      }
+
+      function buildMatrix(text) {
+        const bytes = encodeBytes(text);
+        let ver = 0;
+        for (let v = 1; v <= 10; v++) {
+          if (bytes.length <= CAP_BYTES[v]) { ver = v; break; }
+        }
+        if (!ver) throw new Error("URL 过长，超出 QR Version 10 容量");
+
+        const totalCw = TOTAL_CW[ver];
+        const blocks = NUM_BLOCKS[ver];
+        const ecPerBlk = EC_PER_BLK[ver];
+        const dataCwTotal = totalCw - blocks * ecPerBlk;
+
+        const bits = [];
+        function pushBits(val, len) {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        }
+        pushBits(0b0100, 4); // Byte mode
+        pushBits(bytes.length, ver <= 9 ? 8 : 16);
+        for (const b of bytes) pushBits(b, 8);
+        const maxBits = dataCwTotal * 8;
+        pushBits(0, Math.min(4, maxBits - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+        const pad = [0xec, 0x11];
+        let pIdx = 0;
+        while (bits.length < maxBits) {
+          pushBits(pad[pIdx % 2], 8);
+          pIdx++;
+        }
+
+        const dataCw = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+          dataCw.push(b);
+        }
+
+        const baseLen = Math.floor(dataCwTotal / blocks);
+        const extraBlks = dataCwTotal % blocks;
+        const dataBlocks = [];
+        const ecBlocks = [];
+        let offset = 0;
+        for (let b = 0; b < blocks; b++) {
+          const len = baseLen + (b >= blocks - extraBlks ? 1 : 0);
+          const slice = dataCw.slice(offset, offset + len);
+          offset += len;
+          dataBlocks.push(slice);
+          ecBlocks.push(rsEncode(slice, ecPerBlk));
+        }
+
+        const finalCw = [];
+        const maxDataLen = Math.max(...dataBlocks.map(b => b.length));
+        for (let i = 0; i < maxDataLen; i++) {
+          for (let b = 0; b < blocks; b++) {
+            if (i < dataBlocks[b].length) finalCw.push(dataBlocks[b][i]);
+          }
+        }
+        for (let i = 0; i < ecPerBlk; i++) {
+          for (let b = 0; b < blocks; b++) finalCw.push(ecBlocks[b][i]);
+        }
+
+        const size = ver * 4 + 17;
+        const mat = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+        const fixed = Array.from({ length: size }, () => new Uint8Array(size));
+
+        function setMod(r, c, v, isFixed) {
+          if (r < 0 || c < 0 || r >= size || c >= size) return;
+          mat[r][c] = v;
+          if (isFixed) fixed[r][c] = 1;
+        }
+
+        function drawFinder(r0, c0) {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const r = r0 + dr, c = c0 + dc;
+              if (r < 0 || c < 0 || r >= size || c >= size) continue;
+              const inside = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const val = inside && (
+                dr === 0 || dr === 6 || dc === 0 || dc === 6 ||
+                (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)
+              ) ? 1 : 0;
+              setMod(r, c, val, true);
+            }
+          }
+        }
+
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        for (let i = 8; i < size - 8; i++) {
+          setMod(6, i, i % 2 === 0 ? 1 : 0, true);
+          setMod(i, 6, i % 2 === 0 ? 1 : 0, true);
+        }
+        setMod(size - 8, 8, 1, true);
+
+        const pos = ALIGN_POS[ver];
+        for (const r0 of pos) {
+          for (const c0 of pos) {
+            if (fixed[r0][c0]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const v = (Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0)) ? 1 : 0;
+                setMod(r0 + dr, c0 + dc, v, true);
+              }
+            }
+          }
+        }
+
+        // 保留格式信息占位
+        for (let i = 0; i < 9; i++) {
+          if (i !== 6) { setMod(8, i, 0, true); setMod(i, 8, 0, true); }
+        }
+        for (let i = 0; i < 8; i++) {
+          setMod(8, size - 1 - i, 0, true);
+          if (i < 7) setMod(size - 1 - i, 8, 0, true);
+        }
+
+        const bitStream = [];
+        for (const cw of finalCw) {
+          for (let i = 7; i >= 0; i--) bitStream.push((cw >> i) & 1);
+        }
+
+        let bPtr = 0;
+        let up = true;
+        for (let col = size - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          for (let step = 0; step < size; step++) {
+            const r = up ? size - 1 - step : step;
+            for (let dc = 0; dc < 2; dc++) {
+              const c = col - dc;
+              if (!fixed[r][c]) {
+                mat[r][c] = bPtr < bitStream.length ? bitStream[bPtr++] : 0;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        const masks = [
+          (r, c) => (r + c) % 2 === 0,
+          (r, c) => r % 2 === 0,
+          (r, c) => c % 3 === 0,
+          (r, c) => (r + c) % 3 === 0,
+          (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+          (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+          (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+          (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+        ];
+
+        function applyMaskAndScore(maskId) {
+          const grid = mat.map((row, r) => row.map((v, c) => (fixed[r][c] ? v : (v ^ (masks[maskId](r, c) ? 1 : 0)))));
+          const f = formatBits(maskId);
+          for (let i = 0; i < 6; i++) grid[8][i] = (f >> (14 - i)) & 1;
+          grid[8][7] = (f >> 8) & 1;
+          grid[8][8] = (f >> 7) & 1;
+          grid[7][8] = (f >> 6) & 1;
+          for (let i = 0; i < 6; i++) grid[5 - i][8] = (f >> (5 - i)) & 1;
+          for (let i = 0; i < 8; i++) grid[8][size - 1 - i] = (f >> i) & 1;
+          for (let i = 0; i < 7; i++) grid[size - 1 - i][8] = (f >> (14 - i)) & 1;
+
+          let penalty = 0;
+          for (let r = 0; r < size; r++) {
+            let run = 1;
+            for (let c = 1; c < size; c++) {
+              if (grid[r][c] === grid[r][c - 1]) { run++; if (run === 5) penalty += 3; else if (run > 5) penalty++; }
+              else run = 1;
+            }
+          }
+          for (let c = 0; c < size; c++) {
+            let run = 1;
+            for (let r = 1; r < size; r++) {
+              if (grid[r][c] === grid[r - 1][c]) { run++; if (run === 5) penalty += 3; else if (run > 5) penalty++; }
+              else run = 1;
+            }
+          }
+          for (let r = 0; r < size - 1; r++) {
+            for (let c = 0; c < size - 1; c++) {
+              const s = grid[r][c] + grid[r][c + 1] + grid[r + 1][c] + grid[r + 1][c + 1];
+              if (s === 0 || s === 4) penalty += 3;
+            }
+          }
+          return { grid, penalty };
+        }
+
+        let best = null;
+        for (let m = 0; m < 8; m++) {
+          const cand = applyMaskAndScore(m);
+          if (!best || cand.penalty < best.penalty) best = cand;
+        }
+        return best.grid;
+      }
+
+      function toSVG(text) {
+        const grid = buildMatrix(text);
+        const n = grid.length;
+        const quiet = 2;
+        const vb = n + quiet * 2;
+        let d = "";
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (grid[r][c] === 1) {
+              d += `M${c + quiet},${r + quiet}h1v1h-1z`;
+            }
+          }
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" shape-rendering="crispEdges"><rect width="${vb}" height="${vb}" fill="#ffffff"/><path d="${d}" fill="#000000"/></svg>`;
+      }
+
+      return { buildMatrix, toSVG };
+    })();
+
+    (function app() {
+      const STORAGE_KEY = "iptv_companion_cfg_v1";
+      let state = {
+        file: "playlist.m3u",
+        mirror: "pages",
+        groupFilter: "ALL",
+        statusData: null,
+        cfg: { owner: "", repo: "", branch: "main", token: "" }
+      };
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function inferRepoFromLocation() {
+        const host = window.location.hostname || "";
+        const pathParts = (window.location.pathname || "/").split("/").filter(Boolean);
+        let owner = "";
+        let repo = "";
+        if (host.endsWith(".github.io")) {
+          owner = host.replace(/\.github\.io$/, "");
+          repo = pathParts.length > 0 ? pathParts[0] : `${owner}.github.io`;
+        }
+        return { owner, repo };
+      }
+
+      function loadConfig() {
+        const inferred = inferRepoFromLocation();
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          state.cfg = {
+            owner: saved.owner || inferred.owner || "",
+            repo: saved.repo || inferred.repo || "",
+            branch: saved.branch || "main",
+            token: saved.token || ""
+          };
+        } catch {
+          state.cfg = { owner: inferred.owner, repo: inferred.repo, branch: "main", token: "" };
+        }
+        document.getElementById("cfg-owner").value = state.cfg.owner;
+        document.getElementById("cfg-repo").value = state.cfg.repo;
+        document.getElementById("cfg-branch").value = state.cfg.branch;
+        document.getElementById("cfg-token").value = state.cfg.token;
+      }
+
+      function buildMirrorBase(mirrorKey) {
+        const { owner, repo, branch } = state.cfg;
+        if (mirrorKey === "pages" || !owner || !repo) {
+          return new URL("./", window.location.href).href.replace(/\/$/, "");
+        }
+        const raw = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/dist`;
+        if (mirrorKey === "jsdelivr") {
+          return `https://cdn.jsdelivr.net/gh/${owner}/${repo}@${branch}/dist`;
+        }
+        if (mirrorKey === "ghproxy") {
+          return `https://mirror.ghproxy.com/${raw}`;
+        }
+        return raw;
+      }
+
+      function currentUrl() {
+        return `${buildMirrorBase(state.mirror)}/${state.file}`;
+      }
+
+      function updateUrlAndQR() {
+        const url = currentUrl();
+        document.getElementById("sub-url-box").textContent = url;
+        const dl = document.getElementById("download-m3u-btn");
+        dl.href = `./${state.file}`;
+        dl.setAttribute("download", state.file);
+
+        const qrWrap = document.getElementById("qr-wrap");
+        if (qrWrap.classList.contains("show")) {
+          try {
+            document.getElementById("qr-box").innerHTML = MiniQR.toSVG(url);
+          } catch (e) {
+            document.getElementById("qr-box").textContent = e.message;
+          }
+        }
+      }
+
+      async function copyText(text, successMsg) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showToast(successMsg);
+        } catch {
+          showToast("自动复制受限，请长按上方链接手动复制");
+        }
+      }
+
+      function renderChannels() {
+        const listEl = document.getElementById("channel-list");
+        const q = (document.getElementById("channel-search").value || "").trim().toLowerCase();
+        const data = state.statusData;
+        if (!data || !Array.isArray(data.groups)) {
+          listEl.innerHTML = `<div class="muted-note">暂无频道数据（首次上传后运行一次 Actions 即可生成）</div>`;
+          return;
+        }
+        const cards = [];
+        for (const grp of data.groups) {
+          if (state.groupFilter !== "ALL" && grp.name !== state.groupFilter) continue;
+          for (const ch of grp.channels || []) {
+            if (q && !ch.name.toLowerCase().includes(q)) continue;
+            const meta = `v6:${ch.ipv6_count} · v4:${ch.ipv4_count}`;
+            cards.push(
+              `<div class="ch-item" data-url="${encodeURIComponent(ch.sample_url)}" data-name="${ch.name}">
+                 <div>
+                   <div class="ch-name">${ch.name}</div>
+                   <div class="ch-meta">${grp.name}</div>
+                 </div>
+                 <div class="ch-meta">${meta}</div>
+               </div>`
+            );
+          }
+        }
+        listEl.innerHTML = cards.length ? cards.join("") : `<div class="muted-note">未找到匹配的频道</div>`;
+        listEl.querySelectorAll(".ch-item").forEach(el => {
+          el.addEventListener("click", () => {
+            const u = decodeURIComponent(el.dataset.url || "");
+            const n = el.dataset.name || "频道";
+            if (u) copyText(u, `已复制 ${n} 首选播放地址`);
+          });
+        });
+      }
+
+      async function loadStatus() {
+        try {
+          const resp = await fetch(`./status.json?t=${Date.now()}`, { cache: "no-store" });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          state.statusData = data;
+          document.getElementById("update-badge").textContent = `最近更新：${data.updated_at_display || data.updated_at}`;
+          const sum = data.summary || {};
+          document.getElementById("st-total").textContent = sum.total_channels ?? "-";
+          document.getElementById("st-v6").textContent = sum.ipv6_streams ?? "-";
+          document.getElementById("st-v4").textContent = sum.ipv4_streams ?? "-";
+          const gMap = Object.fromEntries((data.groups || []).map(g => [g.name, g.channel_count]));
+          document.getElementById("st-hk").textContent = gMap["香港频道"] ?? 0;
+          document.getElementById("st-ws").textContent = gMap["国内卫视"] ?? 0;
+          document.getElementById("st-gd").textContent = gMap["广东地区"] ?? 0;
+          document.getElementById("epg-note").textContent = `已内置 ${(data.epg_urls || []).length} 个 EPG 节目单源`;
+
+          const srcHtml = (data.sources || []).map(s => {
+            const cls = s.ok ? "ok" : "err";
+            const txt = s.ok ? `${s.name} (${s.matched_entries}条)` : `${s.name} (失败)`;
+            return `<span class="src-tag ${cls}">${txt}</span>`;
+          }).join("");
+          document.getElementById("source-list").innerHTML = srcHtml;
+          renderChannels();
+        } catch {
+          document.getElementById("update-badge").textContent = "等待首次云端构建";
+        }
+      }
+
+      async function runMirrorSpeedTest() {
+        const btn = document.getElementById("speedtest-btn");
+        btn.disabled = true;
+        btn.textContent = "测速中...";
+        const mirrors = ["pages", "jsdelivr", "ghproxy", "raw"];
+        const results = await Promise.all(mirrors.map(async m => {
+          const msEl = document.getElementById(`ms-${m}`);
+          const url = `${buildMirrorBase(m)}/status.json?t=${Date.now()}`;
+          const t0 = performance.now();
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 5000);
+          try {
+            const r = await fetch(url, { cache: "no-store", signal: ctrl.signal });
+            clearTimeout(timer);
+            if (!r.ok) throw new Error(String(r.status));
+            await r.text();
+            const ms = Math.max(1, Math.round(performance.now() - t0));
+            msEl.className = "ms";
+            msEl.textContent = `${ms}ms`;
+            return { m, ok: true, ms };
+          } catch {
+            clearTimeout(timer);
+            msEl.className = "ms fail";
+            msEl.textContent = "超时";
+            return { m, ok: false, ms: 99999 };
+          }
+        }));
+        const best = results.filter(x => x.ok).sort((a, b) => a.ms - b.ms)[0];
+        if (best) {
+          state.mirror = best.m;
+          document.querySelectorAll("#mirror-row .chip").forEach(c => {
+            c.classList.toggle("active", c.dataset.mirror === best.m);
+          });
+          updateUrlAndQR();
+          showToast(`已自动切换到最快线路 (${best.ms}ms)`);
+        } else {
+          showToast("测速未发现可用加速线路，请检查仓库配置或网络");
+        }
+        btn.disabled = false;
+        btn.textContent = "一键测速选最快线路";
+      }
+
+      async function triggerCloudUpdate() {
+        const { owner, repo, branch, token } = state.cfg;
+        const msgEl = document.getElementById("dispatch-status");
+        if (!owner || !repo || !token) {
+          msgEl.textContent = "请先展开下方「4. 仓库与一键云端刷新设置」，填写 owner / repo 与拥有 Actions 权限的 Fine-grained PAT。";
+          document.querySelector("details").open = true;
+          return;
+        }
+        const btn = document.getElementById("trigger-update-btn");
+        btn.disabled = true;
+        msgEl.textContent = "正在向 GitHub 发送更新指令...";
+        try {
+          const resp = await fetch(
+            `https://api.github.com/repos/${owner}/${repo}/actions/workflows/update.yml/dispatches`,
+            {
+              method: "POST",
+              headers: {
+                "Accept": "application/vnd.github+json",
+                "Authorization": `Bearer ${token}`,
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({ ref: branch || "main" })
+            }
+          );
+          if (resp.status !== 204) {
+            const errTxt = await resp.text();
+            throw new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 120)}`);
+          }
+          msgEl.textContent = "已触发云端更新，正在等待 GitHub Actions 完成抓取（约 20~40 秒）...";
+          for (let i = 0; i < 18; i++) {
+            await new Promise(r => setTimeout(r, 4000));
+            const runResp = await fetch(
+              `https://api.github.com/repos/${owner}/${repo}/actions/workflows/update.yml/runs?per_page=1`,
+              { headers: { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${token}` } }
+            );
+            if (!runResp.ok) continue;
+            const runJson = await runResp.json();
+            const latest = (runJson.workflow_runs || [])[0];
+            if (latest && latest.status === "completed") {
+              if (latest.conclusion === "success") {
+                msgEl.textContent = "云端更新已成功完成，正在刷新页面数据...";
+                await loadStatus();
+                updateUrlAndQR();
+                showToast("最新直播源已就绪");
+              } else {
+                msgEl.textContent = `云端运行结束，状态：${latest.conclusion}，请到 GitHub Actions 查看日志。`;
+              }
+              btn.disabled = false;
+              return;
+            }
+          }
+          msgEl.textContent = "任务仍在后台运行，请稍后刷新页面查看最新更新时间。";
+        } catch (e) {
+          msgEl.textContent = `触发失败：${e.message}`;
+        }
+        btn.disabled = false;
+      }
+
+      document.getElementById("variant-tabs").addEventListener("click", ev => {
+        const btn = ev.target.closest(".tab-btn");
+        if (!btn) return;
+        state.file = btn.dataset.file;
+        document.querySelectorAll("#variant-tabs .tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        updateUrlAndQR();
+      });
+
+      document.getElementById("mirror-row").addEventListener("click", ev => {
+        const btn = ev.target.closest(".chip");
+        if (!btn) return;
+        state.mirror = btn.dataset.mirror;
+        document.querySelectorAll("#mirror-row .chip").forEach(c => c.classList.toggle("active", c === btn));
+        updateUrlAndQR();
+      });
+
+      document.getElementById("group-filter-row").addEventListener("click", ev => {
+        const btn = ev.target.closest(".chip");
+        if (!btn) return;
+        state.groupFilter = btn.dataset.group;
+        document.querySelectorAll("#group-filter-row .chip").forEach(c => c.classList.toggle("active", c === btn));
+        renderChannels();
+      });
+
+      document.getElementById("channel-search").addEventListener("input", renderChannels);
+      document.getElementById("copy-url-btn").addEventListener("click", () => copyText(currentUrl(), "已复制当前订阅链接"));
+      document.getElementById("toggle-qr-btn").addEventListener("click", () => {
+        document.getElementById("qr-wrap").classList.toggle("show");
+        updateUrlAndQR();
+      });
+      document.getElementById("speedtest-btn").addEventListener("click", runMirrorSpeedTest);
+      document.getElementById("trigger-update-btn").addEventListener("click", triggerCloudUpdate);
+
+      document.getElementById("save-cfg-btn").addEventListener("click", () => {
+        state.cfg = {
+          owner: document.getElementById("cfg-owner").value.trim(),
+          repo: document.getElementById("cfg-repo").value.trim(),
+          branch: document.getElementById("cfg-branch").value.trim() || "main",
+          token: document.getElementById("cfg-token").value.trim()
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cfg));
+        updateUrlAndQR();
+        showToast("设置已保存到本机");
+      });
+
+      document.getElementById("clear-token-btn").addEventListener("click", () => {
+        state.cfg.token = "";
+        document.getElementById("cfg-token").value = "";
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cfg));
+        showToast("已清除本地 Token");
+      });
+
+      loadConfig();
+      updateUrlAndQR();
+      loadStatus();
+    })();
+  </script>
+</body>
+</html>
