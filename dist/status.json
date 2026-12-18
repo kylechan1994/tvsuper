@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18T05:59:04+08:00",
-  "updated_at_display": "2026-12-18 05:59:04 +08:00",
+  "updated_at": "2026-12-18T13:10:31+08:00",
+  "updated_at_display": "2026-12-18 13:10:31 +08:00",
   "epg_urls": [
     "https://epg.112114.xyz/pp.xml.gz",
     "https://live.fanmingming.cn/e.xml"
@@ -744,7 +744,7 @@
         },
         {
           "name": "东莞综合",
-          "logo": "https://live.fanmingming.cn/tv/东莞新闻综合.png",
+          "logo": "https://tb.zbds.top/logo/东莞新闻综合.png",
           "ipv6_count": 0,
           "ipv4_count": 1,
           "latency_ms": null,
@@ -800,7 +800,7 @@
         },
         {
           "name": "番禺综合",
-          "logo": "https://live.fanmingming.cn/tv/番禺综合.png",
+          "logo": "https://tb.zbds.top/logo/番禺综合.png",
           "ipv6_count": 0,
           "ipv4_count": 1,
           "latency_ms": null,
@@ -815,7 +815,7 @@
       "name": "vbskycn IPv6 双栈源",
       "ok": false,
       "used_url": "",
-      "elapsed_ms": 1097,
+      "elapsed_ms": 1305,
       "error": "placeholder or too few entries (1)",
       "raw_entries": 0,
       "matched_entries": 0
@@ -825,7 +825,7 @@
       "name": "Guovin iptv-api 自动源",
       "ok": true,
       "used_url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
-      "elapsed_ms": 105,
+      "elapsed_ms": 206,
       "error": "",
       "raw_entries": 1619,
       "matched_entries": 261
@@ -835,9 +835,9 @@
       "name": "vbskycn IPv4 备用源",
       "ok": true,
       "used_url": "https://live.zbds.top/tv/iptv4.m3u",
-      "elapsed_ms": 1179,
+      "elapsed_ms": 1859,
       "error": "",
-      "raw_entries": 301,
+      "raw_entries": 335,
       "matched_entries": 22
     },
     {
@@ -845,7 +845,7 @@
       "name": "yuanzl77 自动聚合源",
       "ok": false,
       "used_url": "",
-      "elapsed_ms": 1661,
+      "elapsed_ms": 608,
       "error": "HTTP Error 404: Not Found",
       "raw_entries": 0,
       "matched_entries": 0
@@ -855,7 +855,7 @@
       "name": "iptv-org 香港频道源",
       "ok": true,
       "used_url": "https://iptv-org.github.io/iptv/countries/hk.m3u",
-      "elapsed_ms": 73,
+      "elapsed_ms": 149,
       "error": "",
       "raw_entries": 18,
       "matched_entries": 9
@@ -865,7 +865,7 @@
       "name": "范明明 IPv6 直播源",
       "ok": true,
       "used_url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
-      "elapsed_ms": 85,
+      "elapsed_ms": 150,
       "error": "",
       "raw_entries": 82,
       "matched_entries": 33
@@ -875,7 +875,7 @@
       "name": "suxuang myIPTV IPv6",
       "ok": true,
       "used_url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv6.m3u",
-      "elapsed_ms": 114,
+      "elapsed_ms": 305,
       "error": "",
       "raw_entries": 862,
       "matched_entries": 123
@@ -885,7 +885,7 @@
       "name": "suxuang myIPTV IPv4",
       "ok": true,
       "used_url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
-      "elapsed_ms": 59,
+      "elapsed_ms": 234,
       "error": "",
       "raw_entries": 1226,
       "matched_entries": 219
