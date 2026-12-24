@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-24T21:43:13+08:00",
-  "updated_at_display": "2026-12-24 21:43:13 +08:00",
+  "updated_at": "2026-12-25T06:47:44+08:00",
+  "updated_at_display": "2026-12-25 06:47:44 +08:00",
   "epg_urls": [
     "https://epg.112114.xyz/pp.xml.gz",
     "https://live.fanmingming.cn/e.xml"
   ],
   "summary": {
-    "total_channels": 97,
+    "total_channels": 99,
     "ipv6_channels": 33,
-    "ipv4_channels": 97,
-    "total_streams": 279,
+    "ipv4_channels": 99,
+    "total_streams": 282,
     "ipv6_streams": 39,
-    "ipv4_streams": 240
+    "ipv4_streams": 243
   },
   "groups": [
     {
       "name": "香港频道",
-      "channel_count": 37,
+      "channel_count": 39,
       "channels": [
         {
           "name": "翡翠台",
@@ -59,6 +59,14 @@
           "sample_url": "http://php.jdshipin.com/TVOD/iptv.php?id=viutv"
         },
         {
+          "name": "ViuTVsix",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/ViuTVsix-logo.svg/960px-ViuTVsix-logo.svg.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "latency_ms": null,
+          "sample_url": "http://70.39.201.210/gatt/?id=gat%3A%3Aviutv6"
+        },
+        {
           "name": "HOY TV",
           "logo": "https://i.imgur.com/NfVZPTT.png",
           "ipv6_count": 0,
@@ -70,9 +78,17 @@
           "name": "HOY 资讯台",
           "logo": "https://i.imgur.com/LNokYLQ.png",
           "ipv6_count": 0,
-          "ipv4_count": 3,
+          "ipv4_count": 4,
           "latency_ms": null,
           "sample_url": "https://hoytv-live-stream.hoy.tv/ch78/index.m3u8"
+        },
+        {
+          "name": "HOY 国际财经台",
+          "logo": "https://static.wikia.nocookie.net/logopedia/images/a/a5/HOY_76_%282026%29.png",
+          "ipv6_count": 0,
+          "ipv4_count": 1,
+          "latency_ms": null,
+          "sample_url": "http://70.39.201.210/gatt/?id=gat%3A%3Ahoy76"
         },
         {
           "name": "港台电视31",
@@ -815,7 +831,7 @@
       "name": "vbskycn IPv6 双栈源",
       "ok": false,
       "used_url": "",
-      "elapsed_ms": 1445,
+      "elapsed_ms": 992,
       "error": "placeholder or too few entries (1)",
       "raw_entries": 0,
       "matched_entries": 0
@@ -825,7 +841,7 @@
       "name": "Guovin iptv-api 自动源",
       "ok": true,
       "used_url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
-      "elapsed_ms": 98,
+      "elapsed_ms": 155,
       "error": "",
       "raw_entries": 1619,
       "matched_entries": 261
@@ -835,17 +851,17 @@
       "name": "vbskycn IPv4 备用源",
       "ok": true,
       "used_url": "https://live.zbds.top/tv/iptv4.m3u",
-      "elapsed_ms": 1740,
+      "elapsed_ms": 317,
       "error": "",
-      "raw_entries": 309,
-      "matched_entries": 20
+      "raw_entries": 318,
+      "matched_entries": 21
     },
     {
       "id": "yuanzl77_iptv",
       "name": "yuanzl77 自动聚合源",
       "ok": false,
       "used_url": "",
-      "elapsed_ms": 1761,
+      "elapsed_ms": 572,
       "error": "HTTP Error 404: Not Found",
       "raw_entries": 0,
       "matched_entries": 0
@@ -855,17 +871,17 @@
       "name": "iptv-org 香港频道源",
       "ok": true,
       "used_url": "https://iptv-org.github.io/iptv/countries/hk.m3u",
-      "elapsed_ms": 146,
+      "elapsed_ms": 83,
       "error": "",
-      "raw_entries": 18,
-      "matched_entries": 9
+      "raw_entries": 25,
+      "matched_entries": 13
     },
     {
       "id": "fanmingming_ipv6",
       "name": "范明明 IPv6 直播源",
       "ok": true,
       "used_url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
-      "elapsed_ms": 129,
+      "elapsed_ms": 206,
       "error": "",
       "raw_entries": 82,
       "matched_entries": 33
@@ -875,7 +891,7 @@
       "name": "suxuang myIPTV IPv6",
       "ok": true,
       "used_url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv6.m3u",
-      "elapsed_ms": 80,
+      "elapsed_ms": 185,
       "error": "",
       "raw_entries": 862,
       "matched_entries": 123
@@ -885,7 +901,7 @@
       "name": "suxuang myIPTV IPv4",
       "ok": true,
       "used_url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
-      "elapsed_ms": 110,
+      "elapsed_ms": 172,
       "error": "",
       "raw_entries": 1226,
       "matched_entries": 219
