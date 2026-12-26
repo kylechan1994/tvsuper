@@ -479,8 +479,8 @@ http://[2409:8087:8:21::18]:6610/otttv.bj.chinamobile.com/PLTV/88888888/224/3221
 https://srs.iyb983.cn/video/CYS/index.m3u8
 #EXTINF:-1 tvg-id="延边卫视" tvg-name="延边卫视" tvg-logo="https://www.xn--rgv465a.top/tvlogo/延边卫视.png" group-title="国内卫视",延边卫视
 https://srs.iyb983.cn:443/video/CYS/index.m3u8
-#EXTINF:-1 tvg-id="延边卫视" tvg-name="延边卫视" tvg-logo="https://live.fanmingming.cn/tv/延边卫视.png" group-title="国内卫视",延边卫视
-https://live.ybtvyun.com/video/s10006-2f92b9e0b123/index.m3u8
+#EXTINF:-1 tvg-id="延边卫视" tvg-name="延边卫视" tvg-logo="https://livecdn.zbds.org/logo/延边卫视.png" group-title="国内卫视",延边卫视
+http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8#
 #EXTINF:-1 tvg-id="海峡卫视" tvg-name="海峡卫视" tvg-logo="https://www.xn--rgv465a.top/tvlogo/福建海峡卫视.png" group-title="国内卫视",海峡卫视
 https://m.italkbbtv.com/live/6a30f74820a80832dc74e2c7
 #EXTINF:-1 tvg-id="海峡卫视" tvg-name="海峡卫视" tvg-logo="https://www.xn--rgv465a.top/tvlogo/福建海峡卫视.png" group-title="国内卫视",海峡卫视
@@ -547,7 +547,7 @@ http://8.138.7.223/tv/gzjs.m3u8
 https://stream1.freetv.fun/yan-zhou-ying-shi-25.m3u8
 #EXTINF:-1 tvg-id="广州南国都市" tvg-name="广州南国都市" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/广州南国都市.png" group-title="广东地区",广州南国都市
 http://r.jdshipin.com/nWaZO
-#EXTINF:-1 tvg-id="东莞综合" tvg-name="东莞综合" tvg-logo="https://tb.zbds.top/logo/东莞新闻综合.png" group-title="广东地区",东莞综合
+#EXTINF:-1 tvg-id="东莞综合" tvg-name="东莞综合" tvg-logo="https://livecdn.zbds.org/logo/东莞新闻综合.png" group-title="广东地区",东莞综合
 https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8
 #EXTINF:-1 tvg-id="东莞生活资讯" tvg-name="东莞生活资讯" tvg-logo="https://live.fanmingming.cn/tv/东莞生活资讯.png" group-title="广东地区",东莞生活资讯
 https://stream.sun0769.com/dgrtv1/mp4tv2_800/index.m3u8
@@ -561,5 +561,5 @@ http://119.32.12.17:2901/udp/224.1.100.6:11111
 http://tmpstream.hyrtv.cn/hygg/sd/live.m3u8
 #EXTINF:-1 tvg-id="潮州公共" tvg-name="潮州公共" tvg-logo="https://www.helloimg.com/i/2024/10/10/6707defb7b984.png" group-title="广东地区",潮州公共
 http://vod-zjst-time.sobeylive.com/czbtv2019/czggpd.m3u8
-#EXTINF:-1 tvg-id="番禺综合" tvg-name="番禺综合" tvg-logo="https://tb.zbds.top/logo/番禺综合.png" group-title="广东地区",番禺综合
+#EXTINF:-1 tvg-id="番禺综合" tvg-name="番禺综合" tvg-logo="https://livecdn.zbds.org/logo/番禺综合.png" group-title="广东地区",番禺综合
 http://video.epaper.pybtv.cn:8080/live/rtmp_live_demo.flv
